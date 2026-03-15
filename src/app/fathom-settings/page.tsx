@@ -194,7 +194,7 @@ export default function FathomSettingsPage() {
                 <div className="col-span-2">
                   <Select
                     value={mappings[fu.id] || ''}
-                    onValueChange={(v) => setMappings({ ...mappings, [fu.id]: v })}
+                    onValueChange={(v: string | null) => setMappings((prev) => ({ ...prev, [fu.id]: v ?? '' }))}
                   >
                     <SelectTrigger className="bg-zinc-800 border-zinc-700 text-white h-9 text-sm">
                       <SelectValue placeholder="Select closer..." />
